@@ -77,24 +77,11 @@ const vocaraScreens = [
 
 const abdiasScreens: ProjectScreen[] = [
   { src: "/screen-images/abdias-helthcare/dashboard.png", label: "Dashboard" },
-  { src: "/screen-images/abdias-helthcare/patients.png", label: "Patients" },
-  { src: "/screen-images/abdias-helthcare/invoicing.png", label: "Invoices" },
-  {
-    src: "/screen-images/abdias-helthcare/daily-updates.png",
-    label: "Daily updates",
-  },
-  { src: "/screen-images/abdias-helthcare/employee.png", label: "Employees" },
-  { src: "/screen-images/abdias-helthcare/leads.png", label: "Leads" },
-  { src: "/screen-images/abdias-helthcare/reports.png", label: "Reports" },
-  { src: "/screen-images/abdias-helthcare/profile.png", label: "Profile" },
-  {
-    src: "/screen-images/abdias-helthcare/manage-roles.png",
-    label: "Manage roles",
-  },
   {
     src: "/screen-images/abdias-helthcare/dashboard-customize.png",
     label: "Customize dashboard",
   },
+  { src: "/screen-images/abdias-helthcare/patients.png", label: "Patients" },
   {
     src: "/screen-images/abdias-helthcare/createpatients-basicinformation.png",
     label: "New patient: basic information",
@@ -116,21 +103,50 @@ const abdiasScreens: ProjectScreen[] = [
     label: "Export patients",
   },
   {
+    src: "/screen-images/abdias-helthcare/daily-updates.png",
+    label: "Daily updates",
+  },
+  {
     src: "/screen-images/abdias-helthcare/create-dailyupdates.png",
     label: "Create daily update",
   },
+  { src: "/screen-images/abdias-helthcare/invoicing.png", label: "Invoices" },
+  {
+    src: "/screen-images/abdias-helthcare/create-invoice.png",
+    label: "Create invoice",
+  },
+  { src: "/screen-images/abdias-helthcare/reports.png", label: "Reports" },
+  { src: "/screen-images/abdias-helthcare/employee.png", label: "Employees" },
   {
     src: "/screen-images/abdias-helthcare/create-employees.png",
     label: "Create employee",
   },
+  { src: "/screen-images/abdias-helthcare/leads.png", label: "Leads" },
   {
     src: "/screen-images/abdias-helthcare/create-leads.png",
     label: "Create lead",
   },
   {
-    src: "/screen-images/abdias-helthcare/create-invoice.png",
-    label: "Create invoice",
+    src: "/screen-images/abdias-helthcare/manage-roles.png",
+    label: "Manage roles",
   },
+  {
+    src: "/screen-images/abdias-helthcare/medications.png",
+    label: "Manage medications",
+  },
+  {
+    src: "/screen-images/abdias-helthcare/create-medicine.png",
+    label: "Create medicine",
+  },
+  {
+    src: "/screen-images/abdias-helthcare/manage-equipments.png",
+    label: "Manage equipment",
+  },
+  {
+    src: "/screen-images/abdias-helthcare/create-equipments.png",
+    label: "Create equipment",
+  },
+  { src: "/screen-images/abdias-helthcare/profile.png", label: "Profile" },
 ];
 
 function ProjectScreensPreview({
