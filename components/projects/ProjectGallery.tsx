@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import { ArrowUpRight, X } from "lucide-react";
 import { projects } from "@/data/projects";
 import type { Project } from "@/types/portfolio";
@@ -9,6 +10,57 @@ const Badge = ({ t }: { t: string }) => (
     {t}
   </span>
 );
+const vocaraScreens = [
+  {
+    src: "/screen-images/vocara/practice.png",
+    label: "Practice sessions",
+    position: "left-[10%] -rotate-[9deg]",
+  },
+  {
+    src: "/screen-images/vocara/home.png",
+    label: "Home",
+    position:
+      "left-1/2 z-20 w-[34%] max-w-40 -translate-x-1/2 shadow-2xl",
+  },
+  {
+    src: "/screen-images/vocara/session-result.png",
+    label: "Session results",
+    position: "right-[10%] rotate-[9deg]",
+  },
+];
+
+function VocaraPreview() {
+  return (
+    <div className="relative grid aspect-[4/3] min-h-[300px] place-items-center overflow-hidden rounded-2xl border border-[var(--line)] bg-gradient-to-br from-violet-500/10 via-[var(--bg2)] to-[var(--bg)]">
+      <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between p-4">
+        <span className="mono text-xs font-medium tracking-widest text-[var(--fg2)]">
+          APP PREVIEW
+        </span>
+        <span className="rounded-full border border-[var(--line)] bg-[var(--bg2)]/80 px-3 py-1 text-xs text-[var(--fg2)] backdrop-blur">
+          15 screens
+        </span>
+      </div>
+      {vocaraScreens.map((screen) => (
+        <figure
+          key={screen.src}
+          className={`absolute top-1/2 aspect-[9/20] w-[27%] max-w-32 -translate-y-1/2 overflow-hidden rounded-[1.25rem] border-[5px] border-zinc-900 bg-zinc-950 shadow-xl transition-transform duration-500 group-hover:-translate-y-[55%] ${screen.position}`}
+        >
+          <Image
+            src={screen.src}
+            alt={`Vocara ${screen.label} screen`}
+            fill
+            sizes="(max-width: 768px) 27vw, 128px"
+            className="object-cover"
+          />
+          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-2 pb-2 pt-8 text-center text-[10px] font-medium text-white sm:px-3 sm:pb-3 sm:pt-12 sm:text-xs">
+            {screen.label}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 function Modal({ p, onClose }: { p: Project; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -134,35 +186,26 @@ export default function ProjectGallery() {
                 )}
               </div>
             </div>
-            <div
-              className={`grid aspect-[4/3] place-items-center rounded-2xl border border-[var(--line)] bg-[var(--bg2)] ${i % 2 ? "md:order-1" : ""}`}
-              aria-hidden
-            >
-              {i === 0 ? (
-                <div className="h-64 w-32 rounded-[1.6rem] border-4 border-zinc-700 bg-[var(--bg)] p-3 shadow-xl transition group-hover:-translate-y-2">
-                  <div className="h-3 w-12 rounded bg-[var(--ac)]" />
-                  <div className="mt-4 space-y-2">
-                    {[0, 1, 2].map((n) => (
-                      <div
-                        key={n}
-                        className="h-10 rounded-lg border border-[var(--line)] bg-[var(--card)]"
-                      />
-                    ))}
-                  </div>
-                  <div className="mt-4 h-7 rounded-full bg-[var(--ac)]/80" />
-                </div>
+            <div className={i % 2 ? "md:order-1" : ""}>
+              {p.id === "vocara" ? (
+                <VocaraPreview />
               ) : (
-                <div className="w-3/4 space-y-2">
-                  <div className="h-3 w-1/3 rounded bg-[var(--ac)]/70" />
-                  <div className="grid grid-cols-3 gap-2">
-                    {[0, 1, 2].map((n) => (
-                      <div
-                        key={n}
-                        className="h-12 rounded-lg border border-[var(--line)] bg-[var(--card)]"
-                      />
-                    ))}
+                <div
+                  className="grid aspect-[4/3] place-items-center rounded-2xl border border-[var(--line)] bg-[var(--bg2)]"
+                  aria-hidden
+                >
+                  <div className="w-3/4 space-y-2">
+                    <div className="h-3 w-1/3 rounded bg-[var(--ac)]/70" />
+                    <div className="grid grid-cols-3 gap-2">
+                      {[0, 1, 2].map((n) => (
+                        <div
+                          key={n}
+                          className="h-12 rounded-lg border border-[var(--line)] bg-[var(--card)]"
+                        />
+                      ))}
+                    </div>
+                    <div className="h-24 rounded-lg border border-(--line) bg-[var(--card)]" />
                   </div>
-                  <div className="h-24 rounded-lg border border-[var(--line)] bg-[var(--card)]" />
                 </div>
               )}
             </div>
