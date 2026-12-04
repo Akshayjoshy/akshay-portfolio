@@ -76,11 +76,11 @@ const vocaraScreens = [
 ];
 
 const abdiasScreens: ProjectScreen[] = [
-  { src: "/screen-images/abdias-helthcare/dashboard.png", label: "Dashboard" },
   {
     src: "/screen-images/abdias-helthcare/dashboard-customize.png",
     label: "Customize dashboard",
   },
+  { src: "/screen-images/abdias-helthcare/dashboard.png", label: "Dashboard" },
   { src: "/screen-images/abdias-helthcare/patients.png", label: "Patients" },
   {
     src: "/screen-images/abdias-helthcare/createpatients-basicinformation.png",
