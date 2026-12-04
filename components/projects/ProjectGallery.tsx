@@ -22,24 +22,38 @@ const vocaraScreens = [
   {
     src: "/screen-images/vocara/home.png",
     label: "Home",
-    position: "left-1/2 z-20 w-[34%] max-w-40 -translate-x-1/2 shadow-2xl",
   },
   {
     src: "/screen-images/vocara/questions.png",
     label: "Question bank",
   },
   {
+    src: "/screen-images/vocara/create-questionset.png",
+    label: "Create a question set",
+  },
+  {
     src: "/screen-images/vocara/questionset-details.png",
     label: "Question set details",
   },
   {
-    src: "/screen-images/vocara/pickquestionset.png",
-    label: "Choose a practice set",
+    src: "/screen-images/vocara/add-questions.png",
+    label: "Add questions",
+  },
+  {
+    src: "/screen-images/vocara/extract-questions.png",
+    label: "Extract questions",
   },
   {
     src: "/screen-images/vocara/practice.png",
     label: "Practice sessions",
-    position: "left-[10%] -rotate-[9deg]",
+  },
+  {
+    src: "/screen-images/vocara/session-result.png",
+    label: "Session results",
+  },
+  {
+    src: "/screen-images/vocara/pickquestionset.png",
+    label: "Choose a practice set",
   },
   {
     src: "/screen-images/vocara/interviewsession-mode-speak.png",
@@ -54,25 +68,8 @@ const vocaraScreens = [
     label: "Type an answer",
   },
   {
-    src: "/screen-images/vocara/session-result.png",
-    label: "Session results",
-    position: "right-[10%] rotate-[9deg]",
-  },
-  {
     src: "/screen-images/vocara/profile.png",
     label: "Profile",
-  },
-  {
-    src: "/screen-images/vocara/add-questions.png",
-    label: "Add questions",
-  },
-  {
-    src: "/screen-images/vocara/create-questionset.png",
-    label: "Create a question set",
-  },
-  {
-    src: "/screen-images/vocara/extract-questions.png",
-    label: "Extract questions",
   },
 ];
 
@@ -93,25 +90,29 @@ function VocaraPreview({ onOpenGallery }: { onOpenGallery: () => void }) {
             Browse all 15 screens
           </span>
         </div>
-        {vocaraScreens
-          .filter((screen) => screen.position)
-          .map((screen) => (
-            <figure
-              key={screen.src}
-              className={`absolute top-1/2 aspect-[9/20] w-[27%] max-w-32 -translate-y-1/2 overflow-hidden rounded-[1.25rem] border-[5px] border-zinc-900 bg-zinc-950 shadow-xl transition-transform duration-500 group-hover:-translate-y-[55%] ${screen.position}`}
-            >
-              <Image
-                src={screen.src}
-                alt={`Vocara ${screen.label} screen`}
-                fill
-                sizes="(max-width: 768px) 27vw, 128px"
-                className="object-cover"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-2 pb-2 pt-8 text-center text-[10px] font-medium text-white sm:px-3 sm:pb-3 sm:pt-12 sm:text-xs">
-                {screen.label}
-              </figcaption>
-            </figure>
-          ))}
+        {vocaraScreens.slice(0, 3).map((screen, index) => (
+          <figure
+            key={screen.src}
+            className={`absolute top-1/2 aspect-[9/20] w-[27%] max-w-32 -translate-y-1/2 overflow-hidden rounded-[1.25rem] border-[5px] border-zinc-900 bg-zinc-950 shadow-xl transition-transform duration-500 group-hover:-translate-y-[55%] ${
+              index === 0
+                ? "left-[10%] -rotate-[9deg]"
+                : index === 1
+                  ? "left-1/2 z-20 w-[34%] max-w-40 -translate-x-1/2 shadow-2xl"
+                  : "right-[10%] rotate-[9deg]"
+            }`}
+          >
+            <Image
+              src={screen.src}
+              alt={`Vocara ${screen.label} screen`}
+              fill
+              sizes="(max-width: 768px) 27vw, 128px"
+              className="object-cover"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-2 pb-2 pt-8 text-center text-[10px] font-medium text-white sm:px-3 sm:pb-3 sm:pt-12 sm:text-xs">
+              {screen.label}
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </button>
   );
