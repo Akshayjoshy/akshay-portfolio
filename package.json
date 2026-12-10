@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "latest",
+    "next": "16.5.1",
     "react": "latest",
     "react-dom": "latest",
     "motion": "latest",
