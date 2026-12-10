@@ -23,6 +23,8 @@ export const skills: SkillGroup[] = [
   {
     title: "Backend",
     items: [
+      s("Node.js", "JavaScript runtime"),
+      s("Express.js", "Node.js web framework"),
       s("Spring Boot", "Backend REST API development"),
       s("Hibernate", "ORM"),
       s("REST APIs", "API design and integration"),
@@ -54,5 +56,9 @@ export const skills: SkillGroup[] = [
       s("Jira", "Issue tracking"),
       s("Agile", "Team workflow"),
     ],
+  },
+  {
+    title: "DevOps & delivery",
+    items: [s("CI/CD", "Continuous integration and delivery workflows")],
   },
 ];

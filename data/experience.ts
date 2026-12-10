@@ -6,12 +6,11 @@ export const jobs: Job[] = [
     role: "Freelance Software Developer",
     period: "Jul 2025 – Oct 2026",
     summary:
-      "Developed the frontend of a healthcare management system using React.js and Tailwind CSS, supporting patient, doctor, employee, lead, invoicing, and operational workflows.",
+      "Built frontend features for a healthcare management platform spanning patient and operational workflows.",
     points: [
-      "Built responsive dashboards and reusable UI components across multiple healthcare management modules.",
-      "Implemented frontend role-based access control (RBAC), protected routes, and permission-based navigation using dynamic parent-child menu structures.",
-      "Developed interfaces for patient management, employee attendance, doctor and employee management, lead tracking, and invoicing/billing workflows.",
-      "Integrated frontend functionality with backend APIs, implementing reusable forms and centralized validation while collaborating with the backend developer to ensure reliable data flow and feature integration.",
+      "Created responsive dashboards and reusable interfaces for patient, employee, lead, and billing workflows.",
+      "Implemented role-based access, protected routes, and permission-aware navigation.",
+      "Integrated REST APIs with reusable forms and centralized validation in collaboration with the backend developer.",
     ],
     tech: ["React.js", "Tailwind CSS", "RBAC", "Protected Routes", "REST APIs"],
   },
@@ -20,15 +19,11 @@ export const jobs: Job[] = [
     role: "Software Developer",
     period: "Aug 2023 – Jun 2025",
     summary:
-      "Worked on an enterprise ESG platform that helps organizations manage, track, and report ESG data and compliance requirements.",
+      "Contributed to an enterprise ESG platform for sustainability data, assessments, and reporting.",
     points: [
-      "Developed features using React, Remix, TypeScript, and MongoDB.",
-      "Built responsive, reusable UI components with React and Tailwind CSS.",
-      "Implemented Remix loaders and actions for data fetching, form processing, and API integration.",
-      "Worked on routing, validation, data handling, and server-side rendering.",
-      "Contributed to functionality covering materiality assessments, sustainability data, emissions-related calculations, value-chain assessments, governance/social evaluations, and ESG reporting.",
-      "Collaborated with a Dubai-based team on requirements, development, testing, and delivery.",
-      "Worked in an Agile environment.",
+      "Built features with React, Remix, TypeScript, and MongoDB, including materiality assessments and ESG reporting.",
+      "Implemented server-side data loading, form actions, validation, and API integrations with reusable responsive UI.",
+      "Collaborated with a Dubai-based Agile team through requirements, testing, and delivery.",
     ],
     tech: [
       "React",

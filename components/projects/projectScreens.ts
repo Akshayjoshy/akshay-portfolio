@@ -161,4 +161,25 @@ export const projectScreenGalleries: Record<string, ProjectScreenGallery> = {
       { src: "/screen-images/edutenant/create-class.png", label: "Create class" },
     ],
   },
+  esg: {
+    title: "ESG Compliance Platform",
+    isMobile: false,
+    screens: [
+      { src: "/screen-images/esg/ESG-Login.jpg", label: "Sign in" },
+      { src: "/screen-images/esg/Dashboard.png", label: "Dashboard" },
+      { src: "/screen-images/esg/esg.png", label: "ESG overview" },
+      {
+        src: "/screen-images/esg/Materiality-Assessment-List.png",
+        label: "Materiality assessments",
+      },
+      {
+        src: "/screen-images/esg/Materiality-Configuration-List.png",
+        label: "Materiality configurations",
+      },
+      {
+        src: "/screen-images/esg/Materiality-Create.png",
+        label: "Create materiality assessment",
+      },
+    ],
+  },
 };
