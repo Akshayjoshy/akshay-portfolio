@@ -4,7 +4,7 @@ export const jobs: Job[] = [
   {
     company: "Abdias Healthcare",
     role: "Freelance Software Developer",
-    period: "Jul 2025 – Oct 2026",
+    period: "Jul 2025 – Nov 2026",
     summary:
       "Built frontend features for a healthcare management platform spanning patient and operational workflows.",
     points: [
