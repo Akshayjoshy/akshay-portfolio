@@ -13,9 +13,9 @@ export default function ProjectScreensPreview({
       type="button"
       onClick={onOpenGallery}
       aria-label={`Browse all ${gallery.screens.length} ${gallery.title} screens`}
-      className="group relative block w-full text-left"
+      className="group relative block w-full min-w-0 max-w-full text-left"
     >
-      <div className="relative grid aspect-[4/3] min-h-[300px] place-items-center overflow-hidden rounded-2xl border border-[var(--line)] bg-gradient-to-br from-violet-500/10 via-[var(--bg2)] to-[var(--bg)]">
+      <div className="relative grid aspect-[4/3] min-h-[240px] w-full min-w-0 max-w-full place-items-center overflow-hidden rounded-2xl border border-[var(--line)] bg-gradient-to-br from-violet-500/10 via-[var(--bg2)] to-[var(--bg)] sm:min-h-[300px]">
         <div className="absolute inset-x-0 top-0 z-30 flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4">
           <span className="mono text-xs font-medium tracking-widest text-[var(--fg2)]">
             APP PREVIEW

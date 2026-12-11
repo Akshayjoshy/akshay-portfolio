@@ -19,7 +19,7 @@ export default function ProjectCard({
 }) {
   return (
     <article
-      className={`group grid gap-8 rounded-3xl border border-(--line) bg-(--card) p-6 transition hover:border-(--ac)/50 sm:p-10 md:grid-cols-2 md:items-center ${index === 0 ? "md:py-14" : ""}`}
+      className={`group grid overflow-hidden gap-8 rounded-3xl border border-(--line) bg-(--card) p-6 transition hover:border-(--ac)/50 sm:p-10 md:grid-cols-2 md:items-center ${index === 0 ? "md:py-14" : ""}`}
     >
       <div className={`min-w-0 ${index % 2 ? "md:order-2" : ""}`}>
         <p className="mono text-sm text-(--mute)">
