@@ -6,6 +6,7 @@ const nav = ["About", "Experience", "Projects", "Skills", "Contact"];
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false),
     [open, setOpen] = useState(false),
+    [activeSection, setActiveSection] = useState<string | null>(null),
     [dark, setDark] = useState(() =>
       typeof document === "undefined"
         ? true
@@ -16,6 +17,26 @@ export default function Navbar() {
     f();
     addEventListener("scroll", f, { passive: true });
     return () => removeEventListener("scroll", f);
+  }, []);
+  useEffect(() => {
+    const updateActiveSection = () => {
+      const activationLine = window.innerHeight * 0.3;
+      let currentSection: string | null = null;
+
+      for (const section of nav) {
+        const id = section.toLowerCase();
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= activationLine) {
+          currentSection = id;
+        }
+      }
+
+      setActiveSection(currentSection);
+    };
+
+    updateActiveSection();
+    addEventListener("scroll", updateActiveSection, { passive: true });
+    return () => removeEventListener("scroll", updateActiveSection);
   }, []);
   const toggle = () => {
     const d = !dark;
@@ -34,15 +55,24 @@ export default function Navbar() {
           Akshay Joshy
         </a>
         <nav aria-label="Primary" className="hidden gap-7 md:flex">
-          {nav.map((n) => (
-            <a
-              key={n}
-              href={`#${n.toLowerCase()}`}
-              className="text-sm text-(--fg2) hover:text-(--fg)"
-            >
-              {n}
-            </a>
-          ))}
+          {nav.map((n) => {
+            const id = n.toLowerCase();
+            const isActive = activeSection === id;
+            return (
+              <a
+                key={n}
+                href={`#${id}`}
+                aria-current={isActive ? "location" : undefined}
+                className={`relative text-sm transition-colors ${
+                  isActive
+                    ? "text-(--ac2) after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-(--ac2)"
+                    : "text-(--fg2) hover:text-(--fg)"
+                }`}
+              >
+                {n}
+              </a>
+            );
+          })}
         </nav>
         <div className="flex items-center gap-2">
           <button
@@ -71,16 +101,25 @@ export default function Navbar() {
       </div>
       {open && (
         <nav className="border-t border-(--line) bg-(--bg) px-5 py-4 md:hidden">
-          {nav.map((n) => (
-            <a
-              key={n}
-              onClick={() => setOpen(false)}
-              href={`#${n.toLowerCase()}`}
-              className="block min-h-11 py-2"
-            >
-              {n}
-            </a>
-          ))}
+          {nav.map((n) => {
+            const id = n.toLowerCase();
+            const isActive = activeSection === id;
+            return (
+              <a
+                key={n}
+                onClick={() => setOpen(false)}
+                href={`#${id}`}
+                aria-current={isActive ? "location" : undefined}
+                className={`block min-h-11 rounded-md px-3 py-2 ${
+                  isActive
+                    ? "bg-(--ac)/10 font-medium text-(--ac2)"
+                    : "text-(--fg2) hover:bg-(--ac)/5 hover:text-(--fg)"
+                }`}
+              >
+                {n}
+              </a>
+            );
+          })}
         </nav>
       )}
     </header>
