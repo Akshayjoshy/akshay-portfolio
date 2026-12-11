@@ -16,11 +16,11 @@ export default function ProjectScreensPreview({
       className="group relative block w-full text-left"
     >
       <div className="relative grid aspect-[4/3] min-h-[300px] place-items-center overflow-hidden rounded-2xl border border-[var(--line)] bg-gradient-to-br from-violet-500/10 via-[var(--bg2)] to-[var(--bg)]">
-        <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between p-4">
+        <div className="absolute inset-x-0 top-0 z-30 flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4">
           <span className="mono text-xs font-medium tracking-widest text-[var(--fg2)]">
             APP PREVIEW
           </span>
-          <span className="rounded-full border border-[var(--line)] bg-[var(--bg2)]/80 px-3 py-1 text-xs text-[var(--fg2)] backdrop-blur transition group-hover:border-[var(--ac)]/50 group-hover:text-[var(--ac2)]">
+          <span className="max-w-full rounded-full border border-[var(--line)] bg-[var(--bg2)]/80 px-2 py-1 text-center text-[10px] text-[var(--fg2)] backdrop-blur transition group-hover:border-[var(--ac)]/50 group-hover:text-[var(--ac2)] sm:px-3 sm:text-xs">
             Browse all {gallery.screens.length} screens
           </span>
         </div>

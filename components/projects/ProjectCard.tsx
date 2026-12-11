@@ -21,11 +21,13 @@ export default function ProjectCard({
     <article
       className={`group grid gap-8 rounded-3xl border border-(--line) bg-(--card) p-6 transition hover:border-(--ac)/50 sm:p-10 md:grid-cols-2 md:items-center ${index === 0 ? "md:py-14" : ""}`}
     >
-      <div className={index % 2 ? "md:order-2" : ""}>
+      <div className={`min-w-0 ${index % 2 ? "md:order-2" : ""}`}>
         <p className="mono text-sm text-(--mute)">
           {project.number} · {project.type} · {project.year}
         </p>
-        <h3 className="mt-3 text-3xl font-semibold">{project.title}</h3>
+        <h3 className="mt-3 break-words text-2xl font-semibold sm:text-3xl">
+          {project.title}
+        </h3>
         <p className="text-(--ac2)">{project.subtitle}</p>
         <p className="mt-4 text-(--fg2)">{project.description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -52,7 +54,7 @@ export default function ProjectCard({
           )}
         </div>
       </div>
-      <div className={index % 2 ? "md:order-1" : ""}>
+      <div className={`min-w-0 ${index % 2 ? "md:order-1" : ""}`}>
         {screenGallery ? (
           <ProjectScreensPreview
             gallery={screenGallery}
